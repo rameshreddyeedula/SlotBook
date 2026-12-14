@@ -1,5 +1,9 @@
 # SlotBook – Appointment Booking Management System
 
+<p align="center">
+  <img src="assets/slotbook-banner.svg" alt="SlotBook appointment management system banner" width="100%" />
+</p>
+
 A Django appointment booking website. Users can register, log in, browse services, book appointments, and view or manage their own bookings.
 
 ## Live Demo
