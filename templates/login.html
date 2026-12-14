@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Login | SlotBook{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-art">
+    <div class="art-mark">S</div>
+    <p class="eyebrow">APPOINTMENTS, MADE SIMPLE</p>
+    <h1>Your time.<br><span>Well managed.</span></h1>
+    <p>Book services, manage your schedule and keep every appointment in one place.</p>
+  </div>
+  <div class="login-card">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h2>Sign in to SlotBook</h2>
+    <p class="muted">Log in with the account you created.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+      <label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}
+      {% for error in form.username.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      <label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}
+      {% for error in form.password.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="btn primary full" type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch">New to SlotBook? <a href="{% url 'register' %}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

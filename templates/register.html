@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Create account | SlotBook{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-art">
+    <div class="art-mark">S</div>
+    <p class="eyebrow">YOUR SCHEDULE, SIMPLIFIED</p>
+    <h1>Make time<br><span>for what matters.</span></h1>
+    <p>Create your free SlotBook account to discover services, reserve a time and manage your appointments.</p>
+  </div>
+  <div class="login-card register-card">
+    <p class="eyebrow">GET STARTED</p>
+    <h2>Create your account</h2>
+    <p class="muted">Join SlotBook and book your first appointment.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+      <label for="{{ form.username.id_for_label }}">Username</label>
+      {{ form.username }}
+      {% for error in form.username.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      <label for="{{ form.email.id_for_label }}">Email address</label>
+      {{ form.email }}
+      {% for error in form.email.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      <label for="{{ form.password1.id_for_label }}">Password</label>
+      {{ form.password1 }}
+      {% for error in form.password1.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+      {{ form.password2 }}
+      {% for error in form.password2.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      <button class="btn primary full" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

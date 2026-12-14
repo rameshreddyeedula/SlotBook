@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Appointment details | SlotBook{% endblock %}
+{% block content %}
+<div class="narrow"><a class="back-link" href="{% url 'my_appointments' %}">← Back to appointments</a>
+  <div class="page-heading compact"><div><p class="eyebrow">BOOKING DETAILS</p><h1>Appointment</h1><p class="muted">Review your appointment information.</p></div><span class="status {{ appointment.status|lower }}">{{ appointment.status }}</span></div>
+  <section class="panel detail-panel"><div class="detail-row"><span>Service</span><strong>{{ appointment.service.name }}</strong></div><div class="detail-row"><span>Date</span><strong>{{ appointment.appointment_date|date:"F d, Y" }}</strong></div><div class="detail-row"><span>Time</span><strong>{{ appointment.time_slot }}</strong></div><div class="detail-row"><span>Duration</span><strong>{{ appointment.service.duration_minutes }} minutes</strong></div><div class="detail-row"><span>Price</span><strong>₹{{ appointment.service.price }}</strong></div><div class="detail-row"><span>Notes</span><strong>{{ appointment.notes|default:"—" }}</strong></div>
+  {% if appointment.status == "Booked" %}<div class="form-actions"><a class="btn secondary" href="{% url 'edit_appointment' appointment.pk %}">Reschedule</a><form method="post" action="{% url 'cancel_appointment' appointment.pk %}" onsubmit="return confirm('Cancel this appointment?')">{% csrf_token %}<button class="btn danger" type="submit">Cancel appointment</button></form></div>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SlotBook{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  {% if user.is_authenticated %}
+  <header class="topbar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-icon">S</span> SlotBook</a>
+    <nav>
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'services' %}">Services</a>
+      <a href="{% url 'my_appointments' %}">My appointments</a>
+      <form class="logout-form" method="post" action="{% url 'logout' %}">
+        {% csrf_token %}<button class="nav-logout" type="submit">Log out</button>
+      </form>
+    </nav>
+  </header>
+  {% endif %}
+  <main class="page">
+    {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

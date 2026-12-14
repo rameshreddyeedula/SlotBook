@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Services | SlotBook{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">WHAT WE OFFER</p><h1>Explore services</h1><p class="muted">Choose a service and find a time that works for you.</p></div></div>
+<section class="service-grid">
+  {% for service in services %}
+  <article class="service-card"><div class="service-symbol">✦</div><h2>{{ service.name }}</h2><p class="muted">{{ service.description }}</p><div class="service-meta"><span>◷ {{ service.duration_minutes }} min</span><strong>₹{{ service.price }}</strong></div><a class="btn primary full" href="{% url 'book_appointment' %}?service={{ service.id }}">Book this service</a></article>
+  {% empty %}<div class="empty"><h3>No services available</h3><p>Please check again later.</p></div>{% endfor %}
+</section>
+{% endblock %}
