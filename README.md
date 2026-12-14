@@ -1,6 +1,14 @@
 # SlotBook – Appointment Booking Management System
 
-A Django appointment booking website. Anyone can register, log in later, browse services, book an appointment, and view or manage their own bookings.
+A Django appointment booking website. Users can register, log in, browse services, book appointments, and view or manage their own bookings.
+
+## Live Demo
+
+**Deployed website:** https://slotbook-s5s1.onrender.com
+
+- [Open SlotBook](https://slotbook-s5s1.onrender.com)
+- [Register](https://slotbook-s5s1.onrender.com/accounts/register/)
+- [Login](https://slotbook-s5s1.onrender.com/accounts/login/)
 
 ## Features
 - Public user registration and login
@@ -11,6 +19,15 @@ A Django appointment booking website. Anyone can register, log in later, browse 
 - Prevents duplicate active bookings for the same service, date and time
 - Django REST Framework appointment API
 
+## Tech Stack
+- Python
+- Django
+- Django REST Framework
+- HTML, CSS and JavaScript
+- SQLite for local development
+- Gunicorn and WhiteNoise for deployment
+- Render for hosting
+
 ## Run on Windows (VS Code terminal)
 
 Open the extracted `SlotBook` folder in VS Code. In PowerShell:
@@ -19,7 +36,6 @@ Open the extracted `SlotBook` folder in VS Code. In PowerShell:
 python -m venv venv
 .\\venv\\Scripts\\Activate.ps1
 python -m pip install -r requirements.txt
-python manage.py makemigrations
 python manage.py migrate
 python manage.py seed_services
 python manage.py runserver
@@ -57,6 +73,6 @@ After logging in, open:
 
 The API is protected by Django REST Framework authentication and returns only the signed-in user's appointments.
 
-## Notes
-- SQLite database is created locally as `db.sqlite3`.
-- Before public deployment, set a secure `SECRET_KEY`, set `DEBUG=False`, configure `ALLOWED_HOSTS`, use HTTPS, and review authentication and booking rules.
+## Deployment notes
+- The Render service uses environment variables for deployment settings and serves static files through WhiteNoise.
+- The current deployment uses SQLite without persistent storage. Data may be lost when the service restarts or is redeployed. Use a persistent database for production use.
